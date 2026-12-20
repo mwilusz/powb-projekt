@@ -1,0 +1,6 @@
+name: powb-tree
+channels:
+  - conda-forge
+  - bioconda
+dependencies:
+  - mafft

@@ -1,0 +1,6 @@
+name: mmseqs-env
+channels:
+  - conda-forge
+  - bioconda
+dependencies:
+  - mmseqs2

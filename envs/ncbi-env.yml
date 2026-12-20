@@ -1,0 +1,6 @@
+name: ncbi-env
+channels:
+  - conda-forge
+  - bioconda
+dependencies:
+  - ncbi-datasets-cli

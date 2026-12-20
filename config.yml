@@ -1,0 +1,19 @@
+metadata_file: "input/bacteria.tsv"
+tempura_file: "input/tempura_dataset.csv"
+org_col: "organism"
+acc_col: "proteome"
+temp_col: "temperature"
+
+test_size: 0.5
+random_seed: 42
+use_paper_formula: false       # true = T_opt = 937*F - 335; false = dopasowanie na zbiorze train
+
+mmseqs_min_seq_id: 0.3
+mmseqs_cov: 0.7
+mmseqs_threads: 4
+
+min_species_per_cluster: 8
+top_n_influential: 15
+#min_train_species: 15          # min. liczba bakterii w train, w których występuje klaster
+#min_test_species: 10           # min. liczba bakterii w test, w których występuje klaster
+

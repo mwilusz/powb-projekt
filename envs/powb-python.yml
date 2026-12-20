@@ -1,0 +1,10 @@
+name: powb-python
+channels:
+  - conda-forge
+  - bioconda
+dependencies:
+  - python=3.12.*
+  - polars
+  - biopython
+  - toytree
+  - toyplot

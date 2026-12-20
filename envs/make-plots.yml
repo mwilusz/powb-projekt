@@ -1,0 +1,7 @@
+name: make-plots-env
+channels:
+  - conda-forge
+dependencies:
+  - matplotlib
+  - numpy
+  - pandas

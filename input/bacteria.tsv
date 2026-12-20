@@ -1,0 +1,51 @@
+organism	species	domain	taxid	proteome	temperature
+parcticus	Psychrobacter arcticus 273-4	Bacteria	259536	UP000000546	22
+pcryohalolentis	Psychrobacter cryohalolentis K5	Bacteria	335284	UP000002425	22
+cpsychrerythraea	Colwellia psychrerythraea 34H	Bacteria	167879	UP000000547	8
+pprofundum	Photobacterium profundum SS9	Bacteria	298386	UP000000593	5
+pingrahamii	Psychromonas ingrahamii 37	Bacteria	357804	UP000000639	5
+dpsychrophila	Desulfotalea psychrophila LSv54	Bacteria	177439	UP000000602	10
+fpsychrophilum	Flavobacterium psychrophilum JIP02/86	Bacteria	402612	UP000006394	17.5
+sfrigidimarina	Shewanella frigidimarina NCIMB 400	Bacteria	318167	UP000000684	20
+mburtonii	Methanococcoides burtonii DSM 6242	Archaea	259564	UP000001979	23.4
+ecoli	Escherichia coli K-12	Bacteria	83333	UP000000625	37
+bsubtilis	Bacillus subtilis 168	Bacteria	224308	UP000001570	39
+saureus	Staphylococcus aureus NCTC 8325	Bacteria	93061	UP000008816	37
+bthetaiotaomicron	Bacteroides thetaiotaomicron VPI-5482	Bacteria	226186	UP000001414	37
+pgingivalis	Porphyromonas gingivalis ATCC 33277	Bacteria	431947	UP000008842	37
+hpylori	Helicobacter pylori 26695	Bacteria	85962	UP000000429	37
+mtuberculosis	Mycobacterium tuberculosis H37Rv	Bacteria	83332	UP000001584	37
+macetivorans	Methanosarcina acetivorans C2A	Archaea	188937	UP000002487	37
+mmaripaludis	Methanococcus maripaludis S2	Archaea	267377	UP000000590	38
+mmazei	Methanosarcina mazei Go1	Archaea	192952	UP000000595	40
+mhungatei	Methanospirillum hungatei JF-1	Archaea	323259	UP000001941	37
+tthermophilus	Thermus thermophilus HB8	Bacteria	300852	UP000000532	68.5
+taquaticus	Thermus aquaticus Y51MC23	Bacteria	498848	UP000058660	70
+tvestitus	Thermosynechococcus vestitus BP-1	Bacteria	197221	UP000000440	55
+gkaustophilus	Geobacillus kaustophilus HTA426	Bacteria	235909	UP000001172	62.5
+tfusca	Thermobifida fusca TM51	Bacteria	1169414	UP000014184	50
+rxylanophilus	Rubrobacter xylanophilus DSM 9941	Bacteria	266117	UP000006637	60
+tyellowstonii	Thermodesulfovibrio yellowstonii DSM 11347	Bacteria	289376	UP000000718	65
+csaccharolyticus	Caldicellulosiruptor saccharolyticus DSM 8903	Bacteria	351627	UP000000256	70
+sacidocaldarius	Sulfolobus acidocaldarius DSM 639	Archaea	330779	UP000001018	72.5
+ssolfataricus	Saccharolobus solfataricus P2	Archaea	273057	UP000001974	85
+mthermautotrophicus	Methanothermobacter thermautotrophicus DeltaH	Archaea	187420	UP000005223	67.5
+tacidophilum	Thermoplasma acidophilum DSM 1728	Archaea	273075	UP000001024	59
+ptorridus	Picrophilus torridus DSM 9790	Archaea	1122961	UP000192315	60
+aaeolicus	Aquifex aeolicus VF5	Bacteria	224324	UP000000798	85
+tmaritima	Thermotoga maritima MSB8	Bacteria	243274	UP000008183	80
+tneapolitana	Thermotoga neapolitana DSM 4359	Bacteria	309803	UP000000445	80
+tpetrophila	Thermotoga petrophila RKU-1	Bacteria	390874	UP000006558	80
+talbus	Thermocrinis albus DSM 14484	Bacteria	638303	UP000002043	85
+truber	Thermocrinis ruber DSM 23557	Bacteria	75906	UP000018914	80
+fnodosum	Fervidobacterium nodosum Rt17-B1	Bacteria	381764	UP000002415	70
+pfuriosus	Pyrococcus furiosus DSM 3638	Archaea	186497	UP000001013	100
+phorikoshii	Pyrococcus horikoshii OT3	Archaea	70601	UP000000752	98
+pabyssi	Pyrococcus abyssi GE5	Archaea	272844	UP000000810	96
+tkodakarensis	Thermococcus kodakarensis KOD1	Archaea	69014	UP000000536	85
+mjannaschii	Methanocaldococcus jannaschii DSM 2661	Archaea	243232	UP000000805	85
+afulgidus	Archaeoglobus fulgidus DSM 4304	Archaea	224325	UP000002199	83
+apernix	Aeropyrum pernix K1	Archaea	272557	UP000002518	92.5
+paerophilum	Pyrobaculum aerophilum IM2	Archaea	178306	UP000002439	100
+mkandleri	Methanopyrus kandleri AV19	Archaea	190192	UP000001826	100
+hbutylicus	Hyperthermus butylicus DSM 5456	Archaea	415426	UP000002593	100.5

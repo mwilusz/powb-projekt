@@ -27,14 +27,10 @@ Poniższy schemat obejmuje kod, dane oraz katalogi tworzone podczas obliczeń. C
 │   ├── protein_clusters_influence.py
 │   ├── make_outputs.py
 │   ├── download_16sRNA.py
-│   └── build_tree.py
-├── log/                          # pliki log poszczególnych reguł
+│   └── build_tree.py                  
 ├── output/
-│   ├── proteomes/                # proteomy z UniProtKB
-│   ├── mmseqs/                   # wyniki grupowania białek
-│   ├── work/                     # dane pośrednie
 │   └── results/                  # wyniki końcowe
-└── .snakemake/                   # środowiska, metadane i pliki log Snakemake
+└── readme_img/plan_potoku.img    # obraz z planem potoku do README.md
 ```
 
 ## Wymagania i instalacja zależności

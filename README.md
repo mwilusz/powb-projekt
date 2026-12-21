@@ -1,12 +1,12 @@
 # Temperatura wzrostu bakterii i archeonów a skład aminokwasowy białek
 
-## Opis projektu i cel naukowy
+## Opis projektu
 
 Potok Snakemake pozwala sprawdzić, jak dokładnie można przewidzieć optymalną temperaturę wzrostu organizmu na podstawie składu aminokwasowego całego proteomu lub wybranej grupy podobnych białek. Dołączone dane obejmują 50 organizmów, w tym 30 bakterii i 20 archeonów.
 
-Predyktorem jest `F_IVYWREL`, czyli łączny udział reszt I, V, Y, W, R, E i L wśród wszystkich reszt 20 kanonicznych aminokwasów. Wartość ta jest ułamkiem z zakresu od 0 do 1. Przy łączeniu sekwencji dłuższe białka mają proporcjonalnie większy udział w wyniku.
+Predyktorem jest `F_IVYWREL`, czyli łączny udział reszt I, V, Y, W, R, E i L wśród wszystkich reszt 20 kanonicznych aminokwasów. Wartość ta jest ułamkiem z zakresu od 0 do 1 i opisuje częstość dla połączonych sekwencji wszystkich białek proteomu.
 
-Niezależna część potoku przedstawia temperatury wzrostu na drzewie filogenetycznym zbudowanym z sekwencji 16S rRNA. Drzewo służy do wizualnego porównania organizmów i nie wchodzi do modeli regresji.
+Niezależna część potoku przedstawia badane organizmy na drzewie filogenetycznym zbudowanym z sekwencji 16S rRNA. 
 
 ## Struktura repozytorium
 
@@ -28,18 +28,18 @@ Poniższy schemat obejmuje kod, dane oraz katalogi tworzone podczas obliczeń. C
 │   ├── make_outputs.py
 │   ├── download_16sRNA.py
 │   └── build_tree.py
-├── log/                          # dzienniki poszczególnych reguł
+├── log/                          # pliki log poszczególnych reguł
 ├── output/
 │   ├── proteomes/                # proteomy z UniProtKB
 │   ├── mmseqs/                   # wyniki grupowania białek
 │   ├── work/                     # dane pośrednie
 │   └── results/                  # wyniki końcowe
-└── .snakemake/                   # środowiska, metadane i dzienniki Snakemake
+└── .snakemake/                   # środowiska, metadane i pliki log Snakemake
 ```
 
 ## Wymagania i instalacja zależności
 
-Potok korzysta z powłoki i narzędzi systemu Linux, w tym `mkdir`, `cat`, `rm`, `curl` i `gunzip`. Potrzebne są Conda oraz dostęp do internetu do instalacji pakietów i pobierania danych z UniProtKB i NCBI. Dołączone dzienniki Snakemake pochodzą z systemu Linux w WSL2 i wskazują wersję Snakemake 9.27.1.
+Potok korzysta z powłoki i narzędzi systemu Linux, w tym `mkdir`, `cat`, `rm`, `curl` i `gunzip`. Potrzebne są Conda oraz dostęp do internetu do instalacji pakietów i pobierania danych z UniProtKB i NCBI.
 
 Przykład utworzenia środowiska głównego w terminalu z dostępną komendą `conda`:
 
@@ -58,32 +58,28 @@ conda activate powb
 | `envs/powb-tree.yml` | `mafft` | `align` |
 | `envs/powb-python.yml` | `python=3.12.*`, `polars`, `biopython`, `toytree`, `toyplot` | `build_tree` |
 
-Skrypty modeli importują także NumPy, instalowane jako zależność pakietów środowiska. Plik `envs/ncbi-env.yml` zawiera `ncbi-datasets-cli`, ale żadna reguła go nie używa. Skrypt pobierający sekwencje 16S korzysta z NCBI E-utilities przez bibliotekę standardową Pythona.
-
 ## Dane wejściowe
 
 ### Metadane organizmów — `input/bacteria.tsv`
 
 Plik z nagłówkiem i kolumnami rozdzielonymi tabulatorami. Każdy wiersz opisuje jeden organizm.
 
-| Kolumna | Przykład z pierwszego wiersza | Zastosowanie |
+| Kolumna | Przykładowa wartość| Zastosowanie |
 |---|---|---|
 | `organism` | `parcticus` | Unikatowy skrót używany w nazwie pliku FASTA i jako etykieta na drzewie |
 | `species` | `Psychrobacter arcticus 273-4` | Nazwa gatunku ze szczepem, używana do wyszukiwania rekordu 16S |
-| `domain` | `Bacteria` | Informacja o domenie, niewykorzystywana w obliczeniach |
+| `domain` | `Bacteria` | Informacja o domenie |
 | `taxid` | `259536` | Identyfikator taksonomiczny do wyszukiwania w NCBI |
 | `proteome` | `UP000000546` | Identyfikator proteomu UniProt, używany również do przypisywania białek do organizmów |
 | `temperature` | `22` | Liczbowa temperatura wzrostu w °C, wykorzystywana w modelach i na wykresie drzewa |
 
-Zachowaj unikatowe identyfikatory proteomów. Skrypt analizy klastrów zlicza organizmy według identyfikatorów proteomów. Dla pełnego potoku zachowaj nazwy `organism`, `species`, `taxid` i `temperature`, ponieważ skrypty części filogenetycznej odwołują się do nich bezpośrednio lub przez domyślne argumenty.
-
 ### Baza TEMPURA — `input/tempura_dataset.csv`
 
-Plik CSV z separatorem przecinkowym. Skrypt odczytuje `genus_and_species`, `strain` oraz `16S_accssion` (pisownia zgodna z nagłówkiem). Przy wielu dopasowaniach gatunku próbuje rozpoznać szczep. Kolumny temperatur z TEMPURA nie są używane do uczenia modeli. Pliki FASTA potok pobiera samodzielnie.
+Plik CSV z separatorem przecinkowym. Skrypt odczytuje `genus_and_species`, `strain` oraz `16S_accssion`. Pliki FASTA potok pobiera samodzielnie.
 
 ## Konfiguracja
 
-`Snakefile` domyślnie wczytuje [config.yml](config.yml).
+`Snakefile` domyślnie wczytuje plik config.yml.
 
 | Parametr | Wartość w repozytorium | Znaczenie |
 |---|---|---|
@@ -101,15 +97,10 @@ Plik CSV z separatorem przecinkowym. Skrypt odczytuje `genus_and_species`, `stra
 | `min_species_per_cluster` | `8` | Minimalna łączna liczba różnych proteomów w analizowanym klastrze |
 | `top_n_influential` | `15` | Maksymalna liczba klastrów w rankingu według `influence_score` |
 
-Zakomentowane wpisy `min_train_species` i `min_test_species` nie są odczytywane przez potok. Skrypt wymaga co najmniej dwóch proteomów treningowych i dwóch testowych w każdym ocenianym klastrze.
 
 ## Uruchomienie potoku
 
-Wykonaj polecenia w katalogu zawierającym `Snakefile`, po aktywowaniu środowiska głównego. Najpierw sprawdź plan zadań bez wykonywania obliczeń.
-
-```bash
-snakemake --cores 8 --sdm conda --dry-run
-```
+Polecenia należy wykonać w katalogu zawierającym `Snakefile`, po aktywowaniu środowiska głównego.
 
 Aby uzyskać wszystkie wyniki zdefiniowane w regule `all`, uruchom:
 
@@ -117,29 +108,27 @@ Aby uzyskać wszystkie wyniki zdefiniowane w regule `all`, uruchom:
 snakemake --cores 8 --sdm conda
 ```
 
-Możesz też wskazać wybrany cel, np. wizualizację drzewa wraz z wymaganymi etapami poprzedzającymi.
+Można też wskazać wybrany cel, np. wizualizację drzewa wraz z wymaganymi etapami poprzedzającymi.
 
 ```bash
 snakemake --cores 8 --sdm conda output/results/tree_16sRNA.png
 ```
 
-Repozytorium zawiera już wyniki końcowe. Snakemake może uznać je za aktualne i pominąć część zadań. Aby przeliczyć całość, użyj poniższego polecenia. **Spowoduje ono ponowne pobranie danych i nadpisanie wyników.**
+Repozytorium zawiera już wyniki końcowe. Snakemake może uznać je za aktualne i pominąć część zadań. Aby przeliczyć całość, należy użyć poniższego polecenia. **Spowoduje ono ponowne pobranie danych i nadpisanie wyników.**
 
 ```bash
 snakemake --cores 8 --sdm conda --forceall
 ```
 
-Dostosuj `--cores` do dostępnych zasobów. Reguła `mmseqs_cluster` przekazuje `mmseqs_threads` jako parametr polecenia i nie deklaruje dyrektywy `threads` w Snakemake. W razie błędu sprawdź dziennik odpowiedniej reguły w `log/`. Dla każdego organizmu Snakemake oczekuje osobnego pliku 16S. Brakujące rekordy można sprawdzić w `log/download_16.log`.
-
-## Etapy potoku bioinformatycznego
+## Etapy potoku
 
 ### Analiza proteomów
 
 1. **Pobieranie proteomów** (`download_proteomes`). Program `curl` pobiera skompresowane sekwencje FASTA z UniProtKB według identyfikatora proteomu. Program `gunzip` rozpakowuje pliki.
 2. **Obliczanie składu aminokwasowego** (`compose_proteome_aa`). Skrypt zlicza białka i kanoniczne reszty, oblicza udziały poszczególnych aminokwasów oraz `F_IVYWREL`. W zbiorczym FASTA dodaje do każdego nagłówka prefiks `{acc_id}|`.
-3. **Model globalny** (`global_temperature_model`). Skrypt dzieli proteomy na zbiory `train` i `test`, wyznacza przewidywania liniowe i błędy bezwzględne. Na zbiorze testowym oblicza pierwiastek błędu średniokwadratowego (RMSE w °C) i współczynnik korelacji Pearsona (R).
-4. **Grupowanie białek** (`mmseqs_cluster`). Polecenie `mmseqs easy-cluster` grupuje sekwencje ze zbiorczego FASTA i wyznacza reprezentantów klastrów. Ten etap może przebiegać niezależnie od dopasowania modelu globalnego.
-5. **Ocena klastrów** (`temperature_clusters`). Skrypt stosuje model globalny do pojedynczych białek. Następnie dla każdej pary klaster–proteom oblicza wspólne `F_IVYWREL` ze wszystkich należących do niej sekwencji. Odtwarza podział treningowy i testowy, stosuje progi liczebności i ocenia osobny model dla każdego zakwalifikowanego klastra. Przy dopasowywaniu prostej pomija klastry o zerowym odchyleniu standardowym predyktora w zbiorze treningowym.
+3. **Model dla pełnych proteomów** (`global_temperature_model`). Skrypt dzieli proteomy na zbiory `train` i `test`, wyznacza przewidywania liniowe i błędy bezwzględne. Na zbiorze testowym oblicza pierwiastek błędu średniokwadratowego (RMSE w °C) i współczynnik korelacji Pearsona (R).
+4. **Grupowanie białek** (`mmseqs_cluster`). Polecenie `mmseqs easy-cluster` grupuje sekwencje ze zbiorczego FASTA i wyznacza reprezentantów klastrów. Ten etap może przebiegać niezależnie od dopasowania modelu dla całych proteomów.
+5. **Ocena klastrów** (`temperature_clusters`). Dla każdej pary klaster–proteom program oblicza wspólne `F_IVYWREL` ze wszystkich należących do niej sekwencji. Odtwarza podział treningowy i testowy, stosuje progi liczebności i ocenia osobny model dla każdego zakwalifikowanego klastra. Przy dopasowywaniu prostej pomija klastry o zerowym odchyleniu standardowym predyktora w zbiorze treningowym.
 6. **Wizualizacja** (`make_final_plots`). Skrypt tworzy trzy wykresy na podstawie tabel wynikowych oraz parametrów modelu globalnego.
 
 ### Analiza filogenetyczna
@@ -170,7 +159,7 @@ error_reduction_vs_global_C = RMSE modelu globalnego − test_RMSE_C klastra
 influence_score = error_reduction_vs_global_C × max(test_R, 0)
 ```
 
-Model globalny jest oceniany na całym zbiorze testowym, a model klastra tylko na organizmach testowych reprezentowanych w tym klastrze. Porównując wyniki, sprawdź więc także `n_test_species`. Przy dwóch obserwacjach i zmienności obu wartości korelacja ma zawsze wartość bezwzględną równą 1. Wysoka pozycja w rankingu nie dowodzi przyczynowego wpływu białek na temperaturę wzrostu.
+Model globalny jest oceniany na całym zbiorze testowym, a model klastra tylko na organizmach testowych reprezentowanych w tym klastrze.
 
 ### Najważniejsze pliki pośrednie
 

@@ -122,6 +122,8 @@ snakemake --cores 8 --sdm conda --forceall
 
 ## Etapy potoku
 
+![Plan potoku obliczeniowego](readme_img/plan_potoku.png)
+
 ### Analiza proteomów
 
 1. **Pobieranie proteomów** (`download_proteomes`). Program `curl` pobiera skompresowane sekwencje FASTA z UniProtKB według identyfikatora proteomu. Program `gunzip` rozpakowuje pliki.
